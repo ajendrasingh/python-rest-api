@@ -1,0 +1,31 @@
+Docker Compose- used when we create large scale application and having different services to run in docker like
+web, database, etc.
+#to run this type in terminal- docker compose up
+this is will build the image, start the container and will give you the logs in terminal
+you will see the logs it will be preceded by service name that is web in this case
+ctrl+c will terminate all the services
+If you ever need to build to docker image due to any change such as config change or anything in the a service then do
+docker compose up --build --force-recreate --no-deps web
+
+
+#to run docker compose debug file, command: docker compose -f docker-compose.yml -f docker-compose.debug.yml up
+#after this is up it will wait for us to connect a debugger to debuggerpy, so how connect
+steps:
+goto run and debug
+click create launch.json file
+select python debugger
+select remote attach
+give local port as 5678(as given in file)
+not file is created and then it will run
+then goto POSTman and hit the url, code will stop on the line you put breakpoint(for this, click before the line number, red dot will come)
+
+
+#command to run docker to resolve the problem of code update and then later we need to rebuild and rerun it
+here we use volume
+will replace the content of the app dir in the image with our code with -w /app -v
+so when we change the code now it will automatically reflect the changes
+
+docker run -dp 5005:5000 -w /app -v "$(pwd):/app" flask-smorest-api
+
+#pwd- is the current directory we are in (mac)
+$(pwd):/app : mapping done from current directory to /app directory in docker container
